@@ -1,16 +1,22 @@
-# React + Vite
+# Weather Forecast App — COMP 3123 Lab Test 2
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Student Name:** Mohamed Hussam Tatri  
+**Student ID:** 101571126  
+**Course:** COMP 3123 — Full Stack Development I  
+**Live App:** https://101571126-comp3123-labtest2.vercel.app
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project Description
+A responsive React weather application built with Vite and Axios that fetches and displays real-time weather conditions for any city worldwide. Users can search for a city dynamically and view current temperature, weather icons, feels-like temperature, humidity, wind speed, air pressure, high/low temperatures, cloudiness, and visibility.
 
-## React Compiler
+## API Used
+- **OpenWeatherMap — Current Weather Data API (2.5)**
+- Endpoint: `https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric`
+- Weather condition icons: `https://openweathermap.org/img/wn/{icon}@2x.png`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
+- **Frontend:** React, Vite, CSS3
+- **HTTP Client:** Axios
+- **Hosting:** Vercel
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
