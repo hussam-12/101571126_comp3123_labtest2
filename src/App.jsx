@@ -1,122 +1,59 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+import CitySearchForm from './components/CitySearchForm';
+import CurrentWeatherPanel from './components/CurrentWeatherPanel';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedCity, setSelectedCity] = useState('Toronto');
+  const [weatherData, setWeatherData] = useState(null);
+  const [isFetching, setIsFetching] = useState(false);
+  const [fetchError, setFetchError] = useState('');
+
+  useEffect(() => {
+    const loadCityWeather = async () => {
+      setIsFetching(true);
+      setFetchError('');
+
+      try {
+        const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
+        const endpoint = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(
+          selectedCity
+        )}&appid=${apiKey}&units=metric`;
+
+        const response = await axios.get(endpoint);
+        setWeatherData(response.data);
+      } catch (err) {
+        setFetchError(
+          'Unable to load weather for that city. Check the city name or verify your API key.'
+        );
+        setWeatherData(null);
+      } finally {
+        setIsFetching(false);
+      }
+    };
+
+    loadCityWeather();
+  }, [selectedCity]);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="weather-app-shell">
+      <header className="weather-header">
+        <h1 className="app-heading">
+          Weather <span>Forecast</span>
+        </h1>
+        <p className="student-tag">COMP 3123 — Lab Test 2 (101571126)</p>
+      </header>
 
-      <div className="ticks"></div>
+      <CitySearchForm onCitySubmit={setSelectedCity} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {isFetching && <p className="status-banner">Loading weather data...</p>}
+      {fetchError && <p className="status-banner error-banner">{fetchError}</p>}
+      {weatherData && !isFetching && (
+        <CurrentWeatherPanel weatherData={weatherData} />
+      )}
+    </main>
+  );
 }
 
-export default App
+export default App;
